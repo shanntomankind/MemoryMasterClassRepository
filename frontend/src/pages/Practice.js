@@ -1,13 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
 import { toast } from "sonner";
 import { Play, Pause, RotateCcw, ArrowLeft, Check, X, Shuffle } from "lucide-react";
-import { API } from "@/App";
 import Timer from "@/components/Timer";
 
 export default function Practice({ mappings }) {
-  const [direction, setDirection] = useState("pair-to-word"); // or "word-to-pair"
   const [current, setCurrent] = useState(null); // {pair, word}
   const [flipped, setFlipped] = useState(false);
   const [answer, setAnswer] = useState("");
@@ -45,7 +42,7 @@ export default function Practice({ mappings }) {
 
   const submit = () => {
     if (!current) return;
-    const target = direction === "pair-to-word" ? current.word : current.pair;
+    const target = current.pair;
     const clean = (s) => (s || "").trim().toLowerCase().replace(/\s+/g, "");
     const ok = clean(answer) === clean(target);
     setAttempts((a) => a + 1);
@@ -63,7 +60,7 @@ export default function Practice({ mappings }) {
   const skipCard = () => {
     setAttempts((a) => a + 1);
     setLastResult("wrong");
-    if (current) toast(`skipped :: ${direction === "pair-to-word" ? current.word : current.pair}`);
+    if (current) toast(`skipped :: ${current.pair}`);
     setFlipped(true);
   };
 
@@ -92,14 +89,8 @@ export default function Practice({ mappings }) {
 
   const accuracy = attempts ? Math.round((score / attempts) * 100) : 0;
 
-  const frontFace =
-    direction === "pair-to-word"
-      ? current?.pair
-      : current?.word;
-  const backFace =
-    direction === "pair-to-word"
-      ? current?.word
-      : current?.pair;
+  const frontFace = current?.word;
+  const backFace = current?.pair;
 
   return (
     <div className="rise-in">
@@ -121,23 +112,17 @@ export default function Practice({ mappings }) {
         <div className="md:col-span-4 space-y-6">
           <div className="border-2 border-white bg-[#111111] p-6 shadow-[6px_6px_0_0_#39FF14]">
             <div className="uppercase tracking-[0.3em] text-[10px] text-[#52525B] mb-3">
-              // direction
+              // objective
             </div>
-            <div className="grid grid-cols-1 gap-2">
-              <DirButton
-                active={direction === "pair-to-word"}
-                onClick={() => setDirection("pair-to-word")}
-                testId="dir-pair-to-word"
-                label="Pair → Word"
-                sub="see number, recall word"
-              />
-              <DirButton
-                active={direction === "word-to-pair"}
-                onClick={() => setDirection("word-to-pair")}
-                testId="dir-word-to-pair"
-                label="Word → Pair"
-                sub="see word, recall number"
-              />
+            <div className="text-sm text-white font-bold uppercase tracking-wider">
+              Word → Number
+            </div>
+            <div className="text-[10px] uppercase tracking-[0.25em] text-[#A1A1AA] mt-1">
+              see the word, submit the pair
+            </div>
+            <div className="mt-4 border-2 border-[#1A1A1A] p-3 text-[11px] text-[#A1A1AA] leading-relaxed">
+              Example: card shows <span className="text-white">&quot;tree&quot;</span>{" "}
+              → type <span className="font-arcade text-[#39FF14]">23</span>.
             </div>
           </div>
 
@@ -218,7 +203,7 @@ export default function Practice({ mappings }) {
                       </div>
                     ) : (
                       <span
-                        className="font-arcade text-white"
+                        className="font-arcade text-white text-center px-4"
                         style={{ fontSize: frontFace && frontFace.length > 6 ? 60 : 96 }}
                         data-testid="practice-card-front"
                       >
@@ -235,8 +220,7 @@ export default function Practice({ mappings }) {
                         answer
                       </div>
                       <div
-                        className="font-arcade text-[#39FF14] mt-3"
-                        style={{ fontSize: backFace && backFace.length > 6 ? 56 : 88 }}
+                        className="font-arcade text-[#39FF14] mt-3 text-[96px] leading-none"
                         data-testid="practice-card-back"
                       >
                         {backFace}
@@ -252,15 +236,12 @@ export default function Practice({ mappings }) {
                 ref={inputRef}
                 data-testid="practice-answer-input"
                 type="text"
+                inputMode="numeric"
                 value={answer}
                 onChange={(e) => setAnswer(e.target.value)}
                 disabled={!running || !current || lastResult !== null}
-                placeholder={
-                  direction === "pair-to-word"
-                    ? "type the word..."
-                    : "type the pair (e.g. 27)..."
-                }
-                className="brut w-full bg-[#050505] border-2 border-white text-white p-3 font-mono focus:outline-none focus:border-[#39FF14] focus:shadow-[4px_4px_0_0_#39FF14] transition-shadow"
+                placeholder="type the pair (e.g. 27)..."
+                className="brut w-full bg-[#050505] border-2 border-white text-white p-3 font-arcade text-2xl tracking-widest focus:outline-none focus:border-[#39FF14] focus:shadow-[4px_4px_0_0_#39FF14] transition-shadow"
               />
               <div className="mt-3 flex gap-2">
                 {lastResult === null ? (
@@ -309,29 +290,6 @@ export default function Practice({ mappings }) {
         </div>
       </div>
     </div>
-  );
-}
-
-function DirButton({ active, onClick, label, sub, testId }) {
-  return (
-    <button
-      onClick={onClick}
-      data-testid={testId}
-      className={`brut w-full text-left border-2 p-3 transition-all ${
-        active
-          ? "border-[#39FF14] bg-[#0d1f0d] shadow-[4px_4px_0_0_#39FF14]"
-          : "border-white bg-transparent hover:bg-[#111]"
-      }`}
-    >
-      <div
-        className={`text-sm font-bold uppercase tracking-wider ${active ? "text-[#39FF14]" : "text-white"}`}
-      >
-        {label}
-      </div>
-      <div className="text-[10px] uppercase tracking-[0.25em] text-[#A1A1AA] mt-1">
-        {sub}
-      </div>
-    </button>
   );
 }
 
