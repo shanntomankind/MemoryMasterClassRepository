@@ -1,0 +1,142 @@
+{
+  "theme_name": "Neuromancer Arcade (Retro Brutalism)",
+  "description": "A high-tension blend of 90s arcade CRT aesthetics, clinical neuroscience, and Swiss Neo-Brutalism. Rejects the 'AI slop' gradient trend entirely. Uses pitch black, stark neon accents, monospaced typography, and hard offset shadows. Feels like a cognitive training program found on an abandoned arcade cabinet.",
+  "typography": {
+    "fonts": {
+      "headings": "'Cabinet Grotesk', sans-serif (or 'Space Grotesk', fallback to 'IBM Plex Sans')",
+      "accents_and_timers": "'VT323', monospace",
+      "body": "'IBM Plex Mono', monospace"
+    },
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl font-black tracking-tighter uppercase",
+      "h2": "text-3xl sm:text-4xl font-bold tracking-tight uppercase",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "timer": "text-4xl sm:text-6xl font-['VT323'] tracking-widest text-[#39FF14]",
+      "body": "text-base leading-relaxed font-mono"
+    },
+    "rules": [
+      "NEVER use Inter, Roboto, or generic sans-serif fonts.",
+      "Headings must have tight letter spacing (tracking-tight or tracking-tighter).",
+      "Scores and timers MUST use the VT323 monospace font to emulate arcade counters.",
+      "Labels and overlines must be Uppercase + Tiny + Wide Spacing (tracking-[0.2em])."
+    ]
+  },
+  "colors": {
+    "background": {
+      "base": "#050505",
+      "surface": "#111111",
+      "surface_highlight": "#1A1A1A"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#52525B"
+    },
+    "brand": {
+      "primary": "#39FF14", 
+      "primary_hover": "#32E612",
+      "secondary": "#FF00FF",
+      "accent": "#00FFFF"
+    },
+    "feedback": {
+      "error": "#FF3366",
+      "success": "#39FF14"
+    },
+    "rules": [
+      "NO GRADIENTS allowed for backgrounds or buttons. Solid colors only.",
+      "Ensure WCAG contrast ratios are met. Text on black must be bright.",
+      "Use #39FF14 (CRT Green) for primary CTAs and active states.",
+      "CRITICAL: DO NOT use complete transparent backgrounds in headers, overlays, or dropdowns. Always use solid #050505 or #111111 so content underneath doesn't collide with text."
+    ]
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "brutalist_primary": "4px 4px 0px 0px #39FF14",
+      "brutalist_secondary": "4px 4px 0px 0px #FF00FF",
+      "brutalist_white": "4px 4px 0px 0px #FFFFFF",
+      "brutalist_active": "2px 2px 0px 0px #39FF14"
+    },
+    "borders": {
+      "heavy": "border-4 border-white",
+      "medium": "border-2 border-white",
+      "accent": "border-2 border-[#39FF14]"
+    },
+    "effects": {
+      "crt_scanlines": "Add a CSS repeating-linear-gradient overlay with low opacity for the background to look like a CRT monitor.",
+      "glassmorphism": "BANNED. Use solid backgrounds with thick borders instead.",
+      "border_radius": "Strictly 0px. Absolutely no rounded corners (rounded-none)."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-transparent border-2 border-[#39FF14] text-[#39FF14] font-bold uppercase shadow-[4px_4px_0_0_#39FF14] hover:bg-[#39FF14] hover:text-black transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_0_#39FF14]",
+      "secondary": "bg-transparent border-2 border-white text-white font-bold uppercase shadow-[4px_4px_0_0_#FFFFFF] hover:bg-white hover:text-black transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_0_#FFFFFF]"
+    },
+    "cards": {
+      "container": "bg-[#111111] border-2 border-white p-6 relative",
+      "game_card": "w-32 h-40 border-4 border-white flex items-center justify-center text-4xl font-['VT323'] bg-[#050505] text-white shadow-[6px_6px_0_0_#FF00FF] cursor-pointer hover:-translate-y-2 hover:shadow-[8px_8px_0_0_#FF00FF] transition-transform",
+      "game_card_active": "border-[#39FF14] shadow-[6px_6px_0_0_#39FF14] text-[#39FF14]"
+    },
+    "inputs": {
+      "text": "bg-[#050505] border-2 border-white text-white p-3 font-mono focus:outline-none focus:border-[#39FF14] focus:shadow-[4px_4px_0_0_#39FF14] transition-all",
+      "file_upload": "border-2 border-dashed border-[#FF00FF] bg-[#111111] p-8 text-center cursor-pointer hover:bg-[#1A1A1A] transition-colors"
+    },
+    "navigation": {
+      "header": "fixed top-0 w-full bg-[#050505] border-b-4 border-white z-50 px-6 py-4 flex justify-between items-center"
+    }
+  },
+  "grids_and_layouts": {
+    "global_spacing": "Use generous padding. p-8, p-12. Containers with borders must have internal padding (p-6) to prevent text collision.",
+    "bento_grid": "For the main menu, use an asymmetrical grid: grid-cols-1 md:grid-cols-12 gap-6. Practice Mode (col-span-12 md:col-span-8), Sequence Game (col-span-12 md:col-span-4), Word Map (col-span-12).",
+    "word_map_grid": "Dense grid (grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4) resembling a data table. Each mapping is a solid bordered block. No soft cards."
+  },
+  "motion": {
+    "hover": "Translate Y or translate X with shadow adjustments to simulate physical button pressing.",
+    "page_transitions": "Instant or glitch effects. Avoid slow, smooth fades.",
+    "card_flip": "Use rigid, mechanical flip animations (CSS 3D transforms), not soft paper flips. The back of the card should reveal the number or word with high contrast."
+  },
+  "accessibility": {
+    "contrast": "Extremely high contrast. Text on #050505 must be pure #FFFFFF, #39FF14, or #FF00FF.",
+    "focus": "focus:ring-0 focus:outline-none focus:border-[#39FF14] focus:shadow-[4px_4px_0_0_#39FF14]"
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/35247741/pexels-photo-35247741.jpeg",
+        "category": "Hero/Background",
+        "description": "Close-up of a retro arcade game 'Game Over' screen in green, evoking classic gaming nostalgia."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1511512578047-dfb367046420",
+        "category": "Menu Feature",
+        "description": "Gaming room with arcade machines (dark, neon glow)."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1781196208914-24e9fc9276aa",
+        "category": "Word Map Placeholder",
+        "description": "Pixelated toy figure - can be used as a placeholder for user mnemonic images."
+      }
+    ],
+    "rules": [
+      "Images must be enclosed in hard bordered containers (border-2 border-white).",
+      "Apply a grayscale or high-contrast filter to images in CSS if they break the color scheme (`filter: grayscale(100%) contrast(120%)`). Let users hover to see full color."
+    ]
+  },
+  "instructions_to_main_agent": {
+    "tech_stack": "React, Tailwind, FastAPI, MongoDB. Files are .js, NOT .tsx. Provide the implementation in JS.",
+    "component_libraries": "Use Shadcn/UI for logic (forms, dialogs), but STRIP the default rounded Vercel-look. Apply hard borders (rounded-none) and offset shadows.",
+    "state_management": "Use React Context or simple state for shared game data (scores, word mappings).",
+    "testing": "CRITICAL: All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid=\"start-practice-btn\"`)."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "DO NOT create generic centered layouts or simplistic gradients. AI-slop aesthetic is strictly forbidden.",
+    "Use hard offset shadows (Neo-brutalism) instead of soft drop shadows.",
+    "DO NOT apply `transition: all`. Target specific properties.",
+    "DO NOT center align the app container using text-align: center on body.",
+    "Use sharp-edged buttons with micro-interactions (0px border radius everywhere).",
+    "Never use placeholder URLs (via.placeholder.com). Use the provided image URLs.",
+    "Use `sonner` for toasts with a brutalist styling override.",
+    "DO NOT use a fully transparent background for dropdowns or headers over content. Always back them with a solid color.",
+    "Every interaction needs micro-animations - hover states, transitions, and entrance animations. Static = dead."
+  ]
+}
