@@ -15,14 +15,14 @@ export default function Home({ mappings, loading }) {
       <section className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
         <div className="md:col-span-8 rise-in">
           <div className="uppercase tracking-[0.35em] text-[10px] text-[#39FF14] mb-4">
-            [ SYS.LOADED // COGNITION.EXE ]
+            [ BLANNDANON.INSTITUTE // SESSION.LIVE ]
           </div>
           <h1 className="font-display font-black uppercase leading-[0.9] tracking-tighter text-5xl sm:text-7xl md:text-[92px]">
-            train the
+            blanndanon&apos;s
             <br />
-            <span className="text-[#39FF14]">peg</span>-<span className="text-[#FF00FF]">system</span>
+            <span className="text-[#39FF14]">memory</span> <span className="text-[#FF00FF]">master</span>
             <br />
-            like an arcade.
+            class.
           </h1>
           <p className="mt-8 text-[#A1A1AA] max-w-xl text-sm md:text-base leading-relaxed">
             A brutalist drill-ground for the Major/Peg mnemonic method. Flip

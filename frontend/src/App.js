@@ -68,7 +68,7 @@ function Header() {
           </span>
         </div>
         <span className="font-black uppercase tracking-tighter text-lg md:text-xl">
-          PIXEL/BRAIN<span className="text-[#39FF14]">.MEMORY</span>
+          BLANNDANON&apos;S<span className="text-[#39FF14]">.MASTER_CLASS</span>
         </span>
       </button>
       <nav className="hidden md:flex items-center gap-1 text-xs uppercase tracking-[0.2em]">

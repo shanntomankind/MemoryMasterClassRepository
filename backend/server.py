@@ -78,7 +78,7 @@ async def seed_defaults():
 # ============ Routes ============
 @api_router.get("/")
 async def root():
-    return {"message": "Pixel Brain Memory API"}
+    return {"message": "Blanndanon's Memory Master Class API"}
 
 
 @api_router.get("/mappings", response_model=List[Mapping])
