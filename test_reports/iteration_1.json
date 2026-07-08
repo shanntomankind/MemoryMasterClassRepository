@@ -1,0 +1,22 @@
+{
+  "summary": "First-finish smoke test on Pixel Brain Memory (React + FastAPI + MongoDB). All 6 backend endpoint groups behave correctly against the public URL, and the primary UI flows on Home, Practice, Sequence and WordMap all work end-to-end with 0 console errors.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/mappings returns 20 seeded mappings with pair/word/image=null/updated_at",
+    "POST /api/mappings inserts new pair '99'; second POST updates word without duplicating (count stays 21)",
+    "PUT /api/mappings/99/image attaches data URL; GET reflects image; PUT on unknown pair 'ZZ' returns 404",
+    "DELETE /api/mappings/99/image sets image back to null (verified via GET)",
+    "DELETE /api/mappings/99 returns 200 {deleted}; second call returns 404 mapping not found",
+    "GET /api/highscore/sequence returns {length:0, updated_at:null} initially; POST length=5 sets it; POST length=3 does NOT overwrite; POST length=7 upgrades to 7",
+    "Home (/): header-logo, nav-practice/sequence/wordmap, hero-start-practice, hero-open-map, mode-card-practice/sequence/wordmap all visible and functional",
+    "Practice (/practice): dir toggles work, timer-display counts up (00:00 -> 00:01), flip card shows value, submit produces practice-result-banner, next & skip buttons work",
+    "Sequence (/sequence): start reveals sequence-card, sequence-card-value shows a real pair (e.g. '16'), toggle-btn works, done-btn opens sequence-answer-input, result-banner shown after submission; highscore persisted (shows 7 from earlier backend test, proving DB persistence)",
+    "WordMap (/wordmap): renders 20 mapping-card-* cards, add-btn creates mapping-card-55, search filter narrows to 1 card, mapping-upload-btn-55 visible and mapping-file-input-55 exists in DOM, mapping-delete-55 removes the card"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Sequence highscore already at 7 from the backend POST test earlier in this iteration, which correctly demonstrates cross-request persistence to MongoDB. Console errors: 0 across all pages."
+}
